@@ -12,6 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+soong_config_module_type {
+    name: "wifi_keystore_engine_cc_library_shared",
+    module_type: "cc_library_shared",
+    config_namespace: "pd1986_wifi",
+    bool_variables: ["uses_prebuilt_wifi_hal"],
+    properties: ["enabled"],
+}
+
 cc_library_shared {
     name: "libkeystore-engine",
 
@@ -43,7 +51,7 @@ cc_library_shared {
 
 // This builds a variant of libkeystore-engine that uses a HIDL HAL
 // owned by the WiFi user to perform signing operations.
-cc_library_shared {
+wifi_keystore_engine_cc_library_shared {
     name: "libkeystore-engine-wifi-hidl",
 
     srcs: [
@@ -68,4 +76,10 @@ cc_library_shared {
     ],
 
     vendor: true,
+
+    soong_config_variables: {
+        uses_prebuilt_wifi_hal: {
+            enabled: false,
+        },
+    },
 }
